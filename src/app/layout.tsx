@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 import FloatingButtons from "@/components/common/FloatingButtons/FloatingButtons";
 import BackToTop from "@/components/common/BackToTop/BackToTop";
+import FaqSchema from "@/components/seo/FaqSchema";
 
 export const metadata: Metadata = {
   title: "АнКіР",
@@ -29,6 +30,8 @@ export default function RootLayout({
         <FloatingButtons />
 
         <Footer />
+
+        <FaqSchema />
 
       </body>
     </html>

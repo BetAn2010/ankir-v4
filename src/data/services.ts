@@ -2,46 +2,58 @@ import {
   Wind,
   Snowflake,
   RefreshCw,
-  PencilRuler,
+  DraftingCompass,
+  CircleDot,
   Wrench,
 } from "lucide-react";
 
-import type { Service } from "@/types/service";
-
-export const services: Service[] = [
+export const services = [
   {
     slug: "ventilation",
-    icon: Wind,
     title: "Монтаж вентиляції",
     description:
-      "Проєктування та монтаж припливно-витяжних систем вентиляції.",
+      "Проєктування та монтаж припливно-витяжних систем вентиляції для квартир, будинків, офісів і комерційних приміщень.",
+    image: "/images/services/ventilation.webp",
+    icon: Wind,
   },
   {
     slug: "conditioning",
-    icon: Snowflake,
     title: "Кондиціонування",
     description:
-      "Підбір, встановлення та сервіс кондиціонерів.",
+      "Професійний монтаж, налаштування та сервіс сучасних кондиціонерів для житлових і комерційних об'єктів.",
+    image: "/images/services/conditioning.webp",
+    icon: Snowflake,
   },
   {
     slug: "recuperation",
-    icon: RefreshCw,
     title: "Рекуперація",
     description:
-      "Енергоефективні системи рекуперації повітря.",
+      "Енергоефективні системи рекуперації повітря для комфортного мікроклімату та економії енергії.",
+    image: "/images/services/recuperation.webp",
+    icon: RefreshCw,
+  },
+  {
+    slug: "diamond-drilling",
+    title: "Алмазне буріння",
+    description:
+      "Точне алмазне буріння отворів у бетоні, цеглі та залізобетоні без зайвого пилу й пошкоджень.",
+    image: "/images/services/diamond-drilling.webp",
+    icon: CircleDot,
   },
   {
     slug: "design",
-    icon: PencilRuler,
     title: "Проєктування",
     description:
-      "Розробка інженерних проєктів.",
+      "Розробка інженерних проєктів вентиляції, кондиціонування та рекуперації відповідно до сучасних норм.",
+    image: "/images/services/design.webp",
+    icon: DraftingCompass,
   },
   {
     slug: "service",
-    icon: Wrench,
     title: "Сервісне обслуговування",
     description:
-      "Планове технічне обслуговування.",
+      "Діагностика, очищення, ремонт і регулярне технічне обслуговування вентиляційного обладнання.",
+    image: "/images/services/service.webp",
+    icon: Wrench,
   },
 ];

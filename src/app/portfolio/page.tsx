@@ -1,14 +1,19 @@
-import Container from "@/components/layout/Container/Container";
-import Section from "@/components/ui/Section/Section";
+import type { Metadata } from "next";
+
+import PortfolioHero from "@/components/pages/Portfolio/PortfolioHero";
+import Portfolio from "@/components/sections/Portfolio/Portfolio";
+
+export const metadata: Metadata = {
+  title: "Портфоліо | АнКіР",
+  description:
+    "Приклади реалізованих проєктів вентиляції, кондиціонування, рекуперації та проєктування.",
+};
 
 export default function PortfolioPage() {
   return (
-    <Section>
-      <Container>
-        <h1 className="text-5xl font-black">
-          Портфоліо
-        </h1>
-      </Container>
-    </Section>
+    <>
+      <PortfolioHero />
+      <Portfolio />
+    </>
   );
 }

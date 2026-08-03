@@ -1,20 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Logo() {
+type LogoProps = {
+  dark?: boolean;
+};
+
+export default function Logo({
+  dark = false,
+}: LogoProps) {
   return (
     <Link
       href="/"
-      className="flex items-center"
       aria-label="АнКіР"
+      className="flex items-center transition-transform duration-300 hover:scale-105"
     >
       <Image
-        src="/images/logo/logo.webp"
+        src={
+          dark
+            ? "/images/logo/logo-dark.webp"
+            : "/images/logo/logo-white.webp"
+        }
         alt="АнКіР"
-        width={180}
-        height={52}
+        width={300}
+        height={90}
         priority
-        className="h-12 w-auto"
+        className="h-20 w-auto lg:h-24"
       />
     </Link>
   );

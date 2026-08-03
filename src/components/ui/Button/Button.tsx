@@ -13,7 +13,6 @@ export default function Button({
   href,
   variant = "primary",
   className = "",
-  type = "button",
   ...props
 }: ButtonProps) {
   const styles =
@@ -21,7 +20,16 @@ export default function Button({
       ? "bg-sky-600 text-white hover:bg-sky-700"
       : "border border-sky-600 text-sky-600 hover:bg-sky-50";
 
-  const classes = `inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold transition ${styles} ${className}`;
+  const classes = `
+    inline-flex items-center justify-center
+    rounded-xl px-6 py-3
+    font-semibold
+    transition
+    disabled:cursor-not-allowed
+    disabled:opacity-60
+    ${styles}
+    ${className}
+  `;
 
   if (href) {
     return (
@@ -32,11 +40,7 @@ export default function Button({
   }
 
   return (
-    <button
-      type={type}
-      className={classes}
-      {...props}
-    >
+    <button className={classes} {...props}>
       {children}
     </button>
   );

@@ -1,14 +1,19 @@
-import Container from "@/components/layout/Container/Container";
-import Section from "@/components/ui/Section/Section";
+import type { Metadata } from "next";
+
+import ContactsHero from "@/components/pages/Contacts/ContactsHero";
+import Contacts from "@/components/sections/Contacts/Contacts";
+
+export const metadata: Metadata = {
+  title: "Контакти | АнКіР",
+  description:
+    "Контактна інформація компанії АнКіР. Телефон, email, форма зворотного зв'язку та консультація.",
+};
 
 export default function ContactsPage() {
   return (
-    <Section>
-      <Container>
-        <h1 className="text-5xl font-black">
-          Контакти
-        </h1>
-      </Container>
-    </Section>
+    <>
+      <ContactsHero />
+      <Contacts />
+    </>
   );
 }

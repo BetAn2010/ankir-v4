@@ -4,7 +4,7 @@ import Badge from "@/components/ui/Badge/Badge";
 
 export default function AboutHero() {
   return (
-    <Section>
+    <Section className="bg-slate-50">
       <Container>
         <div className="mx-auto max-w-4xl text-center">
           <Badge>Про компанію</Badge>
@@ -14,9 +14,9 @@ export default function AboutHero() {
           </h1>
 
           <p className="mt-8 text-xl leading-9 text-slate-600">
-            Компанія «АнКіР» спеціалізується на проєктуванні, монтажі та
-            сервісному обслуговуванні сучасних систем вентиляції,
-            кондиціонування та рекуперації повітря.
+            Компанія «АнКіР» виконує проєктування, монтаж і сервісне
+            обслуговування систем вентиляції, кондиціонування та
+            рекуперації для житлових, комерційних і промислових об'єктів.
           </p>
         </div>
       </Container>

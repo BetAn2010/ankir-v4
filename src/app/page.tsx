@@ -11,11 +11,13 @@ import CTA from "@/components/sections/CTA/CTA";
 import Contacts from "@/components/sections/Contacts/Contacts";
 import Reviews from "@/components/sections/Reviews/Reviews";
 import Statistics from "@/components/sections/Statistics/Statistics";
+import HeroStats from "@/components/sections/Hero/HeroStats";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <HeroStats />
       <TrustBar />
       <About />
       <Services />

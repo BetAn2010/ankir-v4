@@ -1,47 +1,63 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import {
+  contactSchema,
+  type ContactSchema,
+} from "@/lib/contactSchema";
+
 import Button from "@/components/ui/Button/Button";
-
-const schema = z.object({
-  name: z.string().min(2, "Введіть ім'я"),
-  phone: z.string().min(8, "Введіть номер телефону"),
-  message: z.string().min(10, "Опишіть ваше питання"),
-});
-
-type FormData = z.infer<typeof schema>;
 
 export default function ContactForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
     reset,
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
+    formState: {
+      errors,
+      isSubmitting,
+    },
+  } = useForm<ContactSchema>({
+    resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async (data: FormData) => {
-    console.log(data);
+  async function onSubmit(data: ContactSchema) {
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
-    alert("Заявку успішно відправлено!");
+      const result = await response.json();
 
-    reset();
-  };
+      if (!response.ok) {
+        throw new Error(result.message);
+      }
+
+      alert("Дякуємо! Заявку успішно відправлено.");
+
+      reset();
+    } catch {
+      alert("Не вдалося відправити заявку.");
+    }
+  }
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-5"
+      className="space-y-6"
     >
       <div>
         <input
           {...register("name")}
+          type="text"
           placeholder="Ваше ім'я"
-          className="w-full rounded-xl border border-slate-300 px-5 py-4"
+          className="w-full rounded-xl border border-slate-300 px-5 py-4 outline-none transition focus:border-sky-500"
         />
 
         {errors.name && (
@@ -54,8 +70,9 @@ export default function ContactForm() {
       <div>
         <input
           {...register("phone")}
+          type="tel"
           placeholder="Телефон"
-          className="w-full rounded-xl border border-slate-300 px-5 py-4"
+          className="w-full rounded-xl border border-slate-300 px-5 py-4 outline-none transition focus:border-sky-500"
         />
 
         {errors.phone && (
@@ -66,11 +83,26 @@ export default function ContactForm() {
       </div>
 
       <div>
+        <input
+          {...register("email")}
+          type="email"
+          placeholder="Email"
+          className="w-full rounded-xl border border-slate-300 px-5 py-4 outline-none transition focus:border-sky-500"
+        />
+
+        {errors.email && (
+          <p className="mt-2 text-sm text-red-600">
+            {errors.email.message}
+          </p>
+        )}
+      </div>
+
+      <div>
         <textarea
-          rows={5}
           {...register("message")}
+          rows={5}
           placeholder="Ваше повідомлення"
-          className="w-full rounded-xl border border-slate-300 px-5 py-4"
+          className="w-full rounded-xl border border-slate-300 px-5 py-4 outline-none transition focus:border-sky-500"
         />
 
         {errors.message && (
@@ -83,9 +115,10 @@ export default function ContactForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
+        className="w-full"
       >
         {isSubmitting
-          ? "Відправлення..."
+          ? "Надсилання..."
           : "Надіслати заявку"}
       </Button>
     </form>
