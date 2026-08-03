@@ -9,6 +9,8 @@ import Portfolio from "@/components/sections/Portfolio/Portfolio";
 import FAQ from "@/components/sections/FAQ/FAQ";
 import CTA from "@/components/sections/CTA/CTA";
 import Contacts from "@/components/sections/Contacts/Contacts";
+import Reviews from "@/components/sections/Reviews/Reviews";
+import Statistics from "@/components/sections/Statistics/Statistics";
 
 export default function Home() {
   return (
@@ -18,9 +20,11 @@ export default function Home() {
       <About />
       <Services />
       <Advantages />
+      <Statistics />
       <Partners />
       <WorkSteps />
       <Portfolio />
+      <Reviews />
       <FAQ />
       <CTA />
       <Contacts />

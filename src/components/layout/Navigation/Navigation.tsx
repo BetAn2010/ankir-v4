@@ -4,24 +4,24 @@ import Link from "next/link";
 
 const navigation = [
   {
-    title: "Головна",
-    href: "/",
+    title: "Про компанію",
+    href: "/about",
   },
   {
     title: "Послуги",
-    href: "#services",
-  },
-  {
-    title: "Переваги",
-    href: "#advantages",
+    href: "/services",
   },
   {
     title: "Портфоліо",
-    href: "#portfolio",
+    href: "/portfolio",
+  },
+  {
+    title: "Блог",
+    href: "/blog",
   },
   {
     title: "Контакти",
-    href: "#contacts",
+    href: "/contacts",
   },
 ];
 

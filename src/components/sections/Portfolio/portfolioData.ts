@@ -1,26 +1,26 @@
-export const portfolioData = [
+export const portfolioImages = [
   {
-    title: "Вентиляція приватного будинку",
-    image: "/images/portfolio/house.webp",
+    src: "/images/portfolio/portfolio-1.webp",
+    alt: "Монтаж вентиляції",
   },
   {
-    title: "Вентиляція офісного центру",
-    image: "/images/portfolio/office.webp",
+    src: "/images/portfolio/portfolio-2.webp",
+    alt: "Вентиляція приватного будинку",
   },
   {
-    title: "Вентиляція ресторану",
-    image: "/images/portfolio/restaurant.webp",
+    src: "/images/portfolio/portfolio-3.webp",
+    alt: "Комерційний об'єкт",
   },
   {
-    title: "Вентиляція виробничого комплексу",
-    image: "/images/portfolio/factory.webp",
+    src: "/images/portfolio/portfolio-4.webp",
+    alt: "Монтаж рекуперації",
   },
   {
-    title: "Вентиляція медичного центру",
-    image: "/images/portfolio/hospital.webp",
+    src: "/images/portfolio/portfolio-5.webp",
+    alt: "Система кондиціонування",
   },
   {
-    title: "Вентиляція навчального закладу",
-    image: "/images/portfolio/school.webp",
+    src: "/images/portfolio/portfolio-6.webp",
+    alt: "Вентиляція ресторану",
   },
 ];
